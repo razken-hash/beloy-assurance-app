@@ -1,0 +1,26 @@
+/* Stylesheet manifest – one <link> in index.html. Add a line here for each new component. */
+@import url("tokens.css");
+@import url("base.css");
+@import url("ui.css");
+
+/* Layout */
+@import url("../components/layout/kloy-header/kloy-header.css");
+@import url("../components/layout/kloy-hero/kloy-hero.css");
+@import url("../components/layout/kloy-footer/kloy-footer.css");
+
+/* UI components */
+@import url("../components/ui/kloy-field/kloy-field.css");
+@import url("../components/ui/kloy-notice/kloy-notice.css");
+@import url("../components/ui/kloy-progress/kloy-progress.css");
+@import url("../components/ui/kloy-wizard-actions/kloy-wizard-actions.css");
+@import url("../components/ui/kloy-addon-card/kloy-addon-card.css");
+@import url("../components/ui/kloy-addons/kloy-addons.css");
+@import url("../components/ui/kloy-theme-toggle/kloy-theme-toggle.css");
+@import url("../components/ui/kloy-language-switcher/kloy-language-switcher.css");
+
+/* Enrollment */
+@import url("../components/enrollment/kloy-enrollment/kloy-enrollment.css");
+@import url("../components/enrollment/kloy-coverage-step/kloy-coverage-step.css");
+@import url("../components/enrollment/kloy-review-step/kloy-review-step.css");
+@import url("../components/enrollment/kloy-payment-step/kloy-payment-step.css");
+@import url("../components/enrollment/kloy-confirmation-step/kloy-confirmation-step.css");

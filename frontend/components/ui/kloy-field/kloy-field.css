@@ -1,0 +1,132 @@
+/* =========================================================
+   <kloy-field> – label + control + hint + error
+========================================================= */
+kloy-field {
+  display: block;
+  min-width: 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  width: 100%;
+  min-width: 0;
+}
+.field__label {
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+  line-height: 1.4;
+}
+.field__hint {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.field__control {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--field-height);
+  padding: 0 var(--field-padding-x);
+  border: 1px solid var(--field-line);
+  border-radius: var(--field-radius);
+  background-color: var(--surface);
+  color: var(--text);
+  font: var(--fw-med) var(--fs-sm)/1.5 var(--font);
+  outline: none;
+  transition:
+    border-color var(--ease-fast),
+    box-shadow var(--ease-fast),
+    background-color var(--ease-fast);
+}
+.field__control::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+  font-weight: var(--fw-reg);
+}
+.field__control:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.field__control:focus {
+  border-color: var(--accent);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+/* Phones: 16px text so iOS Safari doesn't zoom into the field on focus */
+@media (max-width: 48rem) {
+  .field__control {
+    font-size: var(--fs-md);
+  }
+}
+.field__control:disabled {
+  background-color: var(--surface-2);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* Select: trigger button + popup listbox (the list is the shared .listbox in css/ui.css) */
+.field__select {
+  position: relative;
+}
+.field__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  text-align: left;
+  cursor: pointer;
+}
+.field__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.field__chevron {
+  color: var(--muted);
+  font-size: 0.8rem;
+  transition:
+    transform var(--ease-fast),
+    color var(--ease-fast);
+}
+.field__trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.field__trigger[aria-expanded="true"] .field__chevron {
+  color: var(--accent-text);
+  transform: rotate(180deg);
+}
+/* Without popover support the list opens in place under the trigger. */
+.field__menu:not(.is-floating) {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+/* Date: picker follows the active theme (color-scheme is set by tokens.css) */
+input[type="date"].field__control {
+  cursor: pointer;
+}
+input[type="date"].field__control::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.65;
+}
+input[type="number"].field__control {
+  font-variant-numeric: tabular-nums;
+}
+/* Validation */
+kloy-field.is-invalid .field__control {
+  border-color: var(--danger);
+}
+kloy-field.is-invalid .field__control:focus {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--danger) 15%, transparent);
+}
+.field__err {
+  min-height: 1.4em;
+  color: var(--danger);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-med);
+  line-height: 1.4;
+}

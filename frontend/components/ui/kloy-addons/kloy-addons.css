@@ -1,0 +1,100 @@
+kloy-addons {
+  display: block;
+}
+.strip .wrap {
+  padding-bottom: calc(var(--section-y) - var(--sp-4));
+}
+.strip__title {
+  font-size: var(--fs-2xl);
+  max-width: 22ch;
+}
+.strip__sub {
+  margin: var(--sp-3) 0 0;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: var(--fs-lg);
+}
+.tiles {
+  --tile-gap: clamp(1rem, 0.6rem + 1.2vw, 1.5rem);
+  display: flex;
+  gap: var(--tile-gap);
+  width: 100%;
+  margin: var(--sp-5) 0 0;
+  padding: var(--sp-3) 0 var(--sp-4);
+  overflow: hidden;
+  /* Cards fade out at the edges instead of being cut off */
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+}
+.tiles__track {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  gap: var(--tile-gap);
+  width: max-content;
+  padding: 8px 4px;
+  animation: addons-scroll 40s linear infinite;
+  will-change: transform;
+}
+.tiles:hover .tiles__track,
+.tiles:focus-within .tiles__track {
+  animation-play-state: paused;
+}
+@keyframes addons-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    /* one full track + the gap between the two tracks */
+    transform: translateX(calc(-100% - var(--tile-gap)));
+  }
+}
+@media (max-width: 48rem) {
+  .tiles {
+    margin-top: var(--sp-4);
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 4%,
+      #000 96%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 4%,
+      #000 96%,
+      transparent
+    );
+  }
+  .tiles__track {
+    animation-duration: 30s;
+  }
+}
+/* No motion: show a swipeable row with snap points and drop the duplicate. */
+@media (prefers-reduced-motion: reduce) {
+  .tiles {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .tiles__track > * {
+    scroll-snap-align: start;
+  }
+  .tiles__track[aria-hidden="true"] {
+    display: none;
+  }
+}

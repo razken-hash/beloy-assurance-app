@@ -1,0 +1,120 @@
+/* <kloy-progress> – six dots joined by lines.
+   Connectors hang off each dot and are sized in container units (one column = 100cqw / 6),
+   so the step <li> can stay unpositioned and, on phones, the current label can be lifted
+   into its own full-width row. */
+kloy-progress {
+  display: block;
+}
+.progress {
+  --dot: 2.75rem;
+  position: relative;
+  container-type: inline-size;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  list-style: none;
+  padding: 0 0 var(--sp-4);
+  margin: 0 0 var(--sp-4);
+  border-bottom: 1px solid var(--line-soft);
+}
+.progress__step {
+  counter-increment: step;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  text-align: center;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-med);
+  color: var(--muted);
+}
+.progress__dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  font-size: 0.9rem;
+  transition:
+    background var(--ease),
+    border-color var(--ease),
+    color var(--ease),
+    box-shadow var(--ease),
+    transform var(--ease-spring);
+}
+/* Line from the previous dot to this one */
+.progress__dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 1px);
+  width: calc(100cqw / 6 - var(--dot) - 2px);
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background var(--ease);
+}
+.progress__step:first-child .progress__dot::before {
+  display: none;
+}
+.progress__step.is-done .progress__dot {
+  background: var(--grad-brand);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+.progress__step.is-done .progress__dot::before,
+.progress__step.is-current .progress__dot::before {
+  background: var(--accent);
+}
+.progress__step.is-done {
+  color: var(--text);
+}
+.progress__step.is-current {
+  color: var(--accent-text);
+  font-weight: var(--fw-semi);
+}
+.progress__step.is-current .progress__dot {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: var(--surface);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+  transform: scale(1.06);
+}
+.progress__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Phone / small tablet: smaller dots; only the current label, in its own row, as "3/6 · Cover". */
+@media (max-width: 40rem) {
+  .progress {
+    --dot: 2.25rem;
+    padding-bottom: 2.75rem;
+  }
+  .progress__dot {
+    font-size: 0.8rem;
+  }
+  .progress__label {
+    display: none;
+  }
+  .progress__step.is-current .progress__label {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--sp-3);
+    font-size: var(--fs-sm);
+  }
+  .progress__step.is-current .progress__label::before {
+    content: counter(step) "/6 · ";
+    color: var(--muted);
+    font-weight: var(--fw-med);
+  }
+}

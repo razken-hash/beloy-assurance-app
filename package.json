@@ -1,0 +1,13 @@
+{
+  "name": "kloy",
+  "version": "2.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "node backend/test/api.test.js && node scripts/check-i18n.js",
+    "check:i18n": "node scripts/check-i18n.js"
+  },
+  "dependencies": {
+    "json-server": "0.17.4"
+  }
+}

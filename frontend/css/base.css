@@ -1,0 +1,166 @@
+/* =========================================================
+   BASE – reset, typography, page layout, utilities
+========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--sp-4);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-height: 100vh;
+  font: var(--fw-reg) var(--fs-md)/var(--lh-body) var(--font);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition:
+    background-color var(--ease),
+    color var(--ease);
+}
+h1,
+h2,
+h3 {
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: var(--accent-text);
+  text-underline-offset: 0.2em;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+:focus-visible {
+  outline: var(--focus-w) solid var(--accent-text);
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+/* Custom elements are unstyled until defined: avoid a flash of empty layout boxes. */
+:not(:defined) {
+  visibility: hidden;
+}
+
+/* Utilities */
+.muted {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.wrap {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: var(--section-y) var(--gutter);
+}
+.skip-link {
+  position: absolute;
+  left: var(--sp-3);
+  top: -10rem;
+  z-index: 1000;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: var(--fw-semi);
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: var(--sp-3);
+}
+
+/* Section header: eyebrow + title + lead (used by the add-ons strip and the enrollment section) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Page sections */
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  background:
+    var(--hero-image) 70% center / cover no-repeat,
+    var(--bg);
+}
+/* Scrim keeps the headline readable over the photo, in both themes. */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hero-scrim);
+  pointer-events: none;
+}
+/* Soft fade into the next section instead of a hard photo edge. */
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 6rem;
+  z-index: -1;
+  background: linear-gradient(transparent, var(--bg));
+  pointer-events: none;
+}
+.enroll {
+  position: relative;
+  background: var(--section-glow), var(--surface-3);
+  border-top: 1px solid var(--line-soft);
+}
+.enroll .wrap {
+  max-width: calc(64rem + 2 * var(--gutter));
+}
+
+/* Tablet and down: text stacks under the car, so the scrim runs top → bottom */
+@media (max-width: 64rem) {
+  .hero-section {
+    background-position: 72% center;
+  }
+  .hero-section::before {
+    background: var(--hero-scrim-mobile);
+  }
+}
+@media (max-width: 48rem) {
+  .enroll .wrap {
+    padding: var(--sp-5) 0.75rem var(--sp-4);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+dist
+*.tar
+Dockerfile
+.dockerignore
+docker-run.sh

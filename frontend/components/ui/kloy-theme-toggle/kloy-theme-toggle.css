@@ -1,0 +1,9 @@
+kloy-theme-toggle {
+  display: inline-block;
+}
+kloy-theme-toggle .icon-btn i {
+  transition: transform var(--ease);
+}
+kloy-theme-toggle .icon-btn[aria-pressed="true"] i {
+  transform: rotate(180deg);
+}

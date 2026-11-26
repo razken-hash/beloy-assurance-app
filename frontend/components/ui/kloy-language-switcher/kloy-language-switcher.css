@@ -1,0 +1,30 @@
+/* <kloy-language-switcher> – the list itself is the shared .listbox (css/ui.css) */
+kloy-language-switcher {
+  display: inline-block;
+}
+.lang {
+  position: relative;
+}
+.lang__button {
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+}
+.lang__button[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.lang__menu {
+  position: absolute;
+  top: calc(100% + var(--sp-2));
+  right: 0;
+  z-index: 200;
+  min-width: 11rem;
+}
+.lang__short {
+  width: 1.75rem;
+  color: var(--muted);
+  font-weight: var(--fw-semi);
+  font-size: var(--fs-xs);
+}

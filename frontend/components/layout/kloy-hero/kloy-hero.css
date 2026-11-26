@@ -1,0 +1,94 @@
+/* ========================================
+   <kloy-hero>
+======================================== */
+kloy-hero {
+  display: block;
+  width: 100%;
+}
+kloy-hero .hero {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  min-height: clamp(30rem, calc(88vh - var(--header-h)), 46rem);
+  margin: 0 auto;
+  padding: var(--sp-5) var(--gutter) clamp(4rem, 8vw, 7rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  font-family: var(--font);
+}
+/* Eyebrow: "From €38.50 a month" as a pill with a live dot */
+kloy-hero .hero__from {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: var(--sp-4);
+  padding: 0.4rem 0.9rem 0.4rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--accent-text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+  box-shadow: var(--shadow-xs);
+  animation: hero-in 0.7s both;
+}
+kloy-hero .hero__from::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--cyan-400);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cyan-400) 25%, transparent);
+}
+kloy-hero .hero h1 {
+  max-width: 15ch;
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-hero);
+  font-weight: var(--fw-bold);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  animation: hero-in 0.7s 0.08s both;
+}
+kloy-hero .hero p {
+  max-width: 34rem;
+  margin: var(--sp-4) 0 var(--sp-5);
+  color: var(--muted);
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+  line-height: 1.7;
+  animation: hero-in 0.7s 0.16s both;
+}
+kloy-hero .hero .btn {
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  font-size: var(--fs-md);
+  animation: hero-in 0.7s 0.24s both;
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Tablet / phone: text sits on the bottom half where the vertical scrim is strongest. */
+@media (max-width: 64rem) {
+  kloy-hero .hero {
+    min-height: clamp(30rem, 82vh, 44rem);
+    justify-content: flex-end;
+    padding-top: var(--sp-6);
+    padding-bottom: var(--sp-5);
+  }
+  kloy-hero .hero p {
+    color: var(--text);
+    margin: var(--sp-3) 0 var(--sp-4);
+  }
+}
+@media (max-width: 30rem) {
+  kloy-hero .hero .btn {
+    width: 100%;
+  }
+}

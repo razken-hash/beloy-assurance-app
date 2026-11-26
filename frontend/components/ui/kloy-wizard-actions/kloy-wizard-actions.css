@@ -1,0 +1,40 @@
+/* <kloy-wizard-actions> – sticks to the bottom of the screen while the card is taller than it,
+   and spans the full card width (negative margins cancel the card padding). */
+kloy-wizard-actions {
+  display: block;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: var(--sp-2) calc(-1 * var(--card-pad, 0px)) 0;
+}
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--card-pad, 0px);
+  border-top: 1px solid var(--line-soft);
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+/* Keep Next on the right when Previous is hidden */
+.actions [data-action="next"] {
+  margin-left: auto;
+  min-width: 9rem;
+}
+@media (max-width: 40rem) {
+  .actions {
+    gap: var(--sp-2);
+    padding-bottom: max(var(--sp-3), env(safe-area-inset-bottom));
+  }
+  .actions .btn {
+    flex: 1;
+    min-width: 0;
+    padding: 0 var(--sp-3);
+  }
+  .actions [data-action="next"] {
+    flex: 1.6;
+  }
+}

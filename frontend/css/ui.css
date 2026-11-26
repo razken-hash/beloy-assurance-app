@@ -1,0 +1,329 @@
+/* =========================================================
+   SHARED UI – styles for the template helpers in js/ui/templates.js
+   (button, icon button, checkbox, notice, summary card, empty state)
+========================================================= */
+
+/* Buttons */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--tap);
+  padding: 0 1.375rem;
+  border-radius: var(--r-pill);
+  border: 1.5px solid transparent;
+  font: var(--fw-semi) var(--fs-sm) var(--font);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--ease-fast),
+    box-shadow var(--ease),
+    background var(--ease),
+    color var(--ease),
+    border-color var(--ease);
+}
+.btn i {
+  font-size: 0.85em;
+  transition: transform var(--ease-fast);
+}
+.btn:hover:not(:disabled) .fa-chevron-right,
+.btn:hover:not(:disabled) .fa-arrow-right {
+  transform: translateX(3px);
+}
+.btn:hover:not(:disabled) .fa-chevron-left {
+  transform: translateX(-3px);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+.btn--primary {
+  background: var(--grad-brand);
+  background-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-accent);
+}
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  box-shadow: 0 12px 28px -8px
+    color-mix(in srgb, var(--accent) 75%, transparent);
+  transform: translateY(-1px);
+}
+.btn--secondary {
+  background: var(--surface);
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent-text) 45%, transparent);
+}
+.btn--secondary:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent-text);
+}
+.btn:disabled {
+  background: var(--surface-2);
+  border-color: transparent;
+  color: var(--muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.btn__spinner {
+  display: none;
+}
+.btn.is-loading .btn__spinner {
+  display: inline-block;
+}
+
+/* Icon button (header actions) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 var(--sp-2);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  font: var(--fw-semi) var(--fs-sm) var(--font);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--ease-fast),
+    border-color var(--ease-fast),
+    color var(--ease-fast);
+}
+.icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Popup listbox – language menu and select-type <kloy-field> (behaviour: js/ui/listbox.js) */
+.listbox {
+  max-height: 18rem; /* keep in sync with MAX_HEIGHT_PX in js/ui/listbox.js */
+  margin: 0;
+  padding: var(--sp-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow);
+  font-family: var(--font);
+  outline: none;
+  transform-origin: top center;
+  animation: listbox-in 0.18s ease-out;
+}
+.listbox.is-above {
+  transform-origin: bottom center;
+}
+/* Floating lists live in the top layer (popover) and are placed by JS: undo the UA popover box. */
+.listbox.is-floating {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  z-index: 1000;
+}
+@keyframes listbox-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+.listbox__option {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--tap);
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.listbox__option.is-active {
+  background: var(--surface-2);
+}
+.listbox:focus-visible .listbox__option.is-active {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
+}
+.listbox__option[aria-selected="true"] {
+  font-weight: var(--fw-semi);
+}
+.listbox__option[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.listbox__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.listbox__check {
+  margin-left: auto;
+  color: var(--accent-text);
+  visibility: hidden;
+}
+.listbox__option[aria-selected="true"] .listbox__check {
+  visibility: visible;
+}
+
+/* Checkbox */
+.check {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  padding: 0.75rem var(--sp-3);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition:
+    border-color var(--ease-fast),
+    background var(--ease-fast);
+}
+.check + .check {
+  margin-top: var(--sp-2);
+}
+.check:hover {
+  border-color: var(--accent);
+}
+.check:has(input:checked) {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--accent-soft);
+}
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  accent-color: var(--accent);
+  flex: none;
+  cursor: pointer;
+}
+
+/* Notice */
+.notice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  padding: var(--sp-3);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+}
+.notice > i {
+  margin-top: 0.2rem;
+  color: var(--accent-text);
+  font-size: 1.1rem;
+}
+.notice__content {
+  flex: 1;
+  min-width: min(14rem, 100%);
+}
+.notice h3 {
+  font-size: var(--fs-md);
+  margin-bottom: var(--sp-1);
+  letter-spacing: 0;
+}
+.notice--error {
+  background: var(--danger-bg);
+  border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+  color: var(--danger);
+}
+.notice--error > i {
+  color: var(--danger);
+}
+.notice--error p {
+  color: var(--text);
+}
+.notice--error .btn {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.notice--error .btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  border-color: var(--danger);
+}
+@media (max-width: 30rem) {
+  .notice .btn {
+    width: 100%;
+  }
+}
+
+/* Summary card + definition list */
+.sum {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  padding: var(--sp-3) 1.125rem;
+  background: var(--surface-3);
+}
+.sum h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-md);
+  letter-spacing: 0;
+  margin-bottom: var(--sp-2);
+}
+.sum h3 i {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.85rem;
+}
+.deflist__row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  padding: 0.45rem 0;
+  border-top: 1px dashed var(--line);
+  font-size: var(--fs-sm);
+}
+.sum > .deflist:first-child .deflist__row:first-child {
+  border-top: 0;
+}
+.deflist dt {
+  color: var(--muted);
+}
+.deflist dd {
+  font-weight: var(--fw-semi);
+  text-align: right;
+  margin-left: auto;
+  overflow-wrap: anywhere;
+}
+
+/* Empty state */
+.empty {
+  display: grid;
+  place-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-5) var(--sp-3);
+  text-align: center;
+  color: var(--muted);
+  border: 2px dashed var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface-3);
+}
+.empty i {
+  font-size: var(--fs-xl);
+  color: var(--accent-text);
+}

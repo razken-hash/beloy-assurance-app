@@ -1,0 +1,369 @@
+{
+	"models": [
+		"i4",
+		"i5",
+		"i7",
+		"iX1",
+		"iX2",
+		"iX3"
+	],
+	"quoteResponse": {
+		"quote_id": "qt_7f3a91c2",
+		"currency": "EUR",
+		"expires_at": "2027-05-21T10:00:00Z",
+		"packages": [
+			{
+				"id": "essential",
+				"price": {
+					"annual": 42000,
+					"monthly": 3850
+				},
+				"options": [
+					{
+						"code": "WALLBOX",
+						"included": false,
+						"price": {
+							"annual": 4800,
+							"monthly": 440
+						}
+					},
+					{
+						"code": "CABLE",
+						"included": false,
+						"price": {
+							"annual": 2400,
+							"monthly": 220
+						}
+					},
+					{
+						"code": "BATTERY",
+						"included": false,
+						"price": {
+							"annual": 9600,
+							"monthly": 880
+						}
+					},
+					{
+						"code": "STRANDED",
+						"included": false,
+						"price": {
+							"annual": 3600,
+							"monthly": 330
+						}
+					},
+					{
+						"code": "GLASS",
+						"included": false,
+						"price": {
+							"annual": 6000,
+							"monthly": 550
+						}
+					}
+				]
+			},
+			{
+				"id": "comfort",
+				"price": {
+					"annual": 61200,
+					"monthly": 5610
+				},
+				"options": [
+					{
+						"code": "WALLBOX",
+						"included": false,
+						"price": {
+							"annual": 4800,
+							"monthly": 440
+						}
+					},
+					{
+						"code": "CABLE",
+						"included": true,
+						"price": {
+							"annual": 0,
+							"monthly": 0
+						}
+					},
+					{
+						"code": "BATTERY",
+						"included": false,
+						"price": {
+							"annual": 9600,
+							"monthly": 880
+						}
+					},
+					{
+						"code": "STRANDED",
+						"included": true,
+						"price": {
+							"annual": 0,
+							"monthly": 0
+						}
+					},
+					{
+						"code": "GLASS",
+						"included": false,
+						"price": {
+							"annual": 6000,
+							"monthly": 550
+						}
+					}
+				]
+			},
+			{
+				"id": "integral",
+				"price": {
+					"annual": 86400,
+					"monthly": 7920
+				},
+				"options": [
+					{
+						"code": "WALLBOX",
+						"included": true,
+						"price": {
+							"annual": 0,
+							"monthly": 0
+						}
+					},
+					{
+						"code": "CABLE",
+						"included": true,
+						"price": {
+							"annual": 0,
+							"monthly": 0
+						}
+					},
+					{
+						"code": "BATTERY",
+						"included": false,
+						"price": {
+							"annual": 9600,
+							"monthly": 880
+						}
+					},
+					{
+						"code": "STRANDED",
+						"included": true,
+						"price": {
+							"annual": 0,
+							"monthly": 0
+						}
+					},
+					{
+						"code": "GLASS",
+						"included": true,
+						"price": {
+							"annual": 0,
+							"monthly": 0
+						}
+					}
+				]
+			}
+		]
+	},
+	"contractResponse": {
+		"contract_id": "ctr_8d41b06f",
+		"policy_number": "ARD-FR-2026-0481233",
+		"status": "issued",
+		"payment": {
+			"method": "atm_reference",
+			"entity": "21456",
+			"reference": "907318442"
+		}
+	},
+	"errorScenarios": [
+		{
+			"when": "licence_since less than two years ago",
+			"status": 422,
+			"code": "driver_ineligible"
+		},
+		{
+			"when": "claims_3y of 3 or more",
+			"status": 422,
+			"code": "driver_ineligible"
+		},
+		{
+			"when": "missing or malformed field, missing x-program header",
+			"status": 400,
+			"code": "invalid_request"
+		},
+		{
+			"when": "unknown quote_id",
+			"status": 404,
+			"code": "quote_not_found"
+		},
+		{
+			"when": "now after expires_at",
+			"status": 409,
+			"code": "quote_expired"
+		},
+		{
+			"when": "any consent not true",
+			"status": 422,
+			"code": "consent_required"
+		},
+		{
+			"when": "POST /v1/quotes with header x-force-error: 500",
+			"status": 500,
+			"code": "internal_error"
+		}
+	],
+	"quotes": [
+		{
+			"quote_id": "qt_7f3a91c2",
+			"currency": "EUR",
+			"expires_at": "2027-05-21T10:00:00Z",
+			"packages": [
+				{
+					"id": "essential",
+					"price": {
+						"annual": 42000,
+						"monthly": 3850
+					},
+					"options": [
+						{
+							"code": "WALLBOX",
+							"included": false,
+							"price": {
+								"annual": 4800,
+								"monthly": 440
+							}
+						},
+						{
+							"code": "CABLE",
+							"included": false,
+							"price": {
+								"annual": 2400,
+								"monthly": 220
+							}
+						},
+						{
+							"code": "BATTERY",
+							"included": false,
+							"price": {
+								"annual": 9600,
+								"monthly": 880
+							}
+						},
+						{
+							"code": "STRANDED",
+							"included": false,
+							"price": {
+								"annual": 3600,
+								"monthly": 330
+							}
+						},
+						{
+							"code": "GLASS",
+							"included": false,
+							"price": {
+								"annual": 6000,
+								"monthly": 550
+							}
+						}
+					]
+				},
+				{
+					"id": "comfort",
+					"price": {
+						"annual": 61200,
+						"monthly": 5610
+					},
+					"options": [
+						{
+							"code": "WALLBOX",
+							"included": false,
+							"price": {
+								"annual": 4800,
+								"monthly": 440
+							}
+						},
+						{
+							"code": "CABLE",
+							"included": true,
+							"price": {
+								"annual": 0,
+								"monthly": 0
+							}
+						},
+						{
+							"code": "BATTERY",
+							"included": false,
+							"price": {
+								"annual": 9600,
+								"monthly": 880
+							}
+						},
+						{
+							"code": "STRANDED",
+							"included": true,
+							"price": {
+								"annual": 0,
+								"monthly": 0
+							}
+						},
+						{
+							"code": "GLASS",
+							"included": false,
+							"price": {
+								"annual": 6000,
+								"monthly": 550
+							}
+						}
+					]
+				},
+				{
+					"id": "integral",
+					"price": {
+						"annual": 86400,
+						"monthly": 7920
+					},
+					"options": [
+						{
+							"code": "WALLBOX",
+							"included": true,
+							"price": {
+								"annual": 0,
+								"monthly": 0
+							}
+						},
+						{
+							"code": "CABLE",
+							"included": true,
+							"price": {
+								"annual": 0,
+								"monthly": 0
+							}
+						},
+						{
+							"code": "BATTERY",
+							"included": false,
+							"price": {
+								"annual": 9600,
+								"monthly": 880
+							}
+						},
+						{
+							"code": "STRANDED",
+							"included": true,
+							"price": {
+								"annual": 0,
+								"monthly": 0
+							}
+						},
+						{
+							"code": "GLASS",
+							"included": true,
+							"price": {
+								"annual": 0,
+								"monthly": 0
+							}
+						}
+					]
+				}
+			],
+			"delivery_date": "2027-06-04"
+		}
+	],
+	"contracts": []
+}
